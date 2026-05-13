@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,11 +12,22 @@
             background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
             height: 100vh;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             overflow: hidden;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             color: white;
+        }
+
+        /* Container to center everything on the screen */
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            z-index: 10;
+            transition: all 0.5s ease-in-out;
         }
 
         .glass-card {
@@ -26,15 +38,47 @@
             text-align: center;
             border: 1px solid rgba(255, 255, 255, 0.2);
             box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
-            z-index: 10;
             cursor: pointer;
-            transition: transform 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.5s ease;
         }
 
         .glass-card:hover { transform: scale(1.02); }
 
         h1 { color: #ff4d6d; font-size: 2.5rem; margin-bottom: 10px; }
         p { opacity: 0.9; line-height: 1.6; }
+
+        /* Photo Gallery (Hidden initially) */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            max-width: 90%;
+        }
+
+        .gallery-item {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+        }
+
+        /* Class added after click to show gallery and start animation */
+        .photo-gallery.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .photo-gallery.show .gallery-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
 
         /* Heart Animation */
         .floating-heart {
@@ -58,20 +102,37 @@
         <source src="song.mp3" type="audio/mpeg">
     </audio>
 
-    <div class="glass-card" onclick="startEverything()">
-        <div style="font-size: 50px;">❤️</div>
-        <h1>Happy May 13th</h1>
-        <p>You make every day brighter.<br><b>(Click here to play music)</b></p>
+    <div class="wrapper" id="mainWrapper">
+        <div class="glass-card" onclick="startEverything()">
+            <div style="font-size: 50px;">❤️</div>
+            <h1>Happy May 13th</h1>
+            <p>You make every day brighter.<br><b>IVDE NJEKK</b></p>
+        </div>
+
+        <!-- The 4 Photos -->
+        <div class="photo-gallery" id="gallery">
+            <img src="photo1.jpg" alt="Us" class="gallery-item" style="transition-delay: 0.2s;">
+            <img src="photo2.jpg" alt="Us" class="gallery-item" style="transition-delay: 0.4s;">
+            <img src="photo3.jpg" alt="Us" class="gallery-item" style="transition-delay: 0.6s;">
+            <img src="photo4.jpg" alt="Us" class="gallery-item" style="transition-delay: 0.8s;">
+        </div>
     </div>
 
     <script>
         function startEverything() {
-            // Start Music
+            // 1. Play Music
             const audio = document.getElementById('mySong');
             audio.play().catch(e => console.log("Click again to play music"));
 
-            // Start Continuous Hearts
+            // 2. Start Continuous Hearts
             setInterval(createHeart, 300);
+
+            // 3. Show Photo Gallery with Animation
+            const gallery = document.getElementById('gallery');
+            gallery.classList.add('show');
+            
+            // 4. Subtle move for main card to focus on photos
+            document.getElementById('mainWrapper').style.transform = "translateY(-10px)";
         }
 
         function createHeart() {
